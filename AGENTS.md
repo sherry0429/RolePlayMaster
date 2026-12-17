@@ -1,0 +1,27 @@
+# Agent instructions for RolePlayMaster
+
+This workspace is one Git repository. Tasks are Git branches, not separate repositories.
+
+- Work on the branch assigned to the task by the workspace-calendar plugin. Do not switch branches or create a new repository unless the task requires it.
+- Tasks are Git branches. While a task runs, the plugin gives it a hidden temporary worktree as the working directory; the user-facing workspace remains one canonical directory. Keep changes scoped to the workspace.
+- Do not rewrite README.md or AGENTS.md unless the task requires it; the plugin generates them once.
+- Keep the repository history readable: commit coherent changes with descriptive messages.
+- The workspace calendar panel lists tasks and their branches; use it to open a task's conversation or VS Code worktree.
+
+## Cloud workspace
+
+This workspace is a 云·大肥鱼工作区 managed by the workspace-calendar plugin. The GIT map panel lists its cloud-repository status.
+
+<!-- dsh-cloud-workspace: managed by dsh-dafeiyu-workspace -->
+
+## Git push and credentials
+
+- The plugin's GitHub token lives in the DSH credential store, not in the system Git credential manager.
+- Prefer the plugin sync action (GIT map or workspace menu → 同步) or let the plugin push; it applies the token as a transient HTTP header.
+- A raw `git push`, `git fetch`, or `git ls-remote` in a shell uses the system Git credential helper and may pop a GitHub login dialog or fail with "could not read Username". That does not mean the plugin token is missing.
+- If a manual push is required, configure Git credentials or use the plugin sync action instead.
+
+<!-- dsh-git-push-note -->
+
+
+This file is generated once by the plugin. Edit it freely; the plugin will not overwrite an existing file.

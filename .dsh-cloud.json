@@ -1,0 +1,13 @@
+{
+  "plugin": "dsh-dafeiyu-workspace",
+  "kind": "dsh-cloud-workspace",
+  "version": 2,
+  "workspaceId": "70481690-7692-4e83-a68e-0a2f7b1e362a",
+  "workspaceKey": "9f8c79a9-2414-488b-a52e-36998f2babe8",
+  "workspaceTitle": "RolePlayMaster",
+  "origin": "adopted",
+  "createdAt": "2026-12-17T09:50:27.189Z",
+  "settings": {
+    "autoReviewEnabled": false
+  }
+}

@@ -66,7 +66,7 @@
 **三步上手：**
 
 1. **安装并启动** —— 首次启动化身会自动停靠到屏幕右下角，并内置角色库开箱即用
-2. **填入 API Key** —— 右键化身 →「打开设置面板」→「接口」分页，填入 API Host 与 API Key（默认适配 DeepSeek，任意 OpenAI 兼容接口均可）
+2. **填入模型接口** —— 右键化身 →「打开设置面板」→「接口」分页，填入 API Host、API Model 与 API Key。默认适配 DeepSeek 官方；自建 OpenAI 兼容服务填 `http://host:port/v1` 与服务端实际模型名，API Key 可留空
 3. **开始对话** —— 点化身上方的输入栏直接打字，Enter 发送；右键化身可以建群、切换角色、触发记忆与拍照
 
 > 桌面端源码位于 [`tauriapp/`](tauriapp/)，构建与排错说明见 [tauriapp/README.md](tauriapp/README.md)。
@@ -109,9 +109,17 @@
 
 个人认为酒馆太重了，不管安装也好、使用也好，都需要接受大量知识并进行调优。
 
-**Q：为什么只接 Deepseek？**
+**Q：为什么默认只接 Deepseek？**
 
 个人认为目前 Deepseek 进行角色扮演的活人感是最好的，蓝色大肥鱼遥遥领先。
+不过接口层是 OpenAI 兼容的，改 API Host / API Model 即可切换其他供应商。
+
+**Q：可以接自建的 DeepSeek / 本地模型吗？**
+
+可以。设置 →「接口」里把 API Host 填成 `http://host:port/v1`（也支持直接填完整的
+`/v1/chat/completions` 地址），API Model 填服务端实际的模型名，API Key 可以留空。
+桌面端会由原生侧发起模型请求，不要求自建服务配置 CORS；网页版仍受浏览器同源策略限制，
+如果服务端没有返回 CORS 头，请使用桌面版。
 
 **Q：数据存在哪里？会泄露吗？**
 
@@ -137,3 +145,13 @@
 
 ![GitHub stars](https://img.shields.io/github/stars/sherry0429/RolePlayMaster?style=for-the-badge&logo=github&color=8b7cf0)
 ![GitHub forks](https://img.shields.io/github/forks/sherry0429/RolePlayMaster?style=for-the-badge&logo=github)
+
+## About this project
+
+RolePlayMaster is a 云·大肥鱼工作区 (cloud workspace) managed as a Git repository by the workspace-calendar plugin. Each task is a branch; the plugin provides a calendar for browsing workspace lifetimes and a GIT map for cloud-repository status.
+
+## Branch goal
+
+## Cloud workspace
+
+This workspace is a 云·大肥鱼工作区 managed by the workspace-calendar plugin. The plugin tracks it in the calendar and keeps its repository synchronized with the configured cloud remote. The `.dsh-cloud.json` marker identifies repositories created or adopted by the plugin.
